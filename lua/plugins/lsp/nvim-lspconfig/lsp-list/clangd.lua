@@ -2,6 +2,10 @@
 
 return {
   lsp = "clangd",
+  disabled_methods = {
+    ["textDocument/formatting"] = true,
+    ["textDocument/rangeFormatting"] = true,
+  },
   opts = {
     settings = {
       clangd = {

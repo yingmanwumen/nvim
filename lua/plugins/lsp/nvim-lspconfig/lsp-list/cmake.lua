@@ -1,4 +1,0 @@
-return {
-  lsp = "cmake",
-  opts = {},
-}
