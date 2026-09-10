@@ -34,6 +34,9 @@ local function load_plugins()
     },
     -- automatically check for plugin updates
     checker = { enabled = false },
+    rocks = {
+      enabled = true,
+    },
     defaults = {
       lazy = true,
       version = false, -- always use the latest git commit
