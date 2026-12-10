@@ -4,7 +4,8 @@ vim.cmd([[
 
 vim.o.number = true
 vim.o.scrolloff = 3
-vim.o.shell = "/bin/zsh"
+vim.o.shell = vim.fn.executable("zsh") == 1 and vim.fn.exepath("zsh")
+  or (vim.fn.executable("bash") == 1 and vim.fn.exepath("bash") or "sh")
 vim.o.autoread = true
 vim.o.autoindent = true
 vim.o.clipboard = "unnamedplus"
