@@ -1,10 +1,10 @@
--- `:connect` launches remote Nvim via non-login/non-interactive `sh`, so `~/.bashrc` is skipped.
--- Load interactive bash env early before plugins and LSP servers start.
+-- `:connect` launches remote Nvim via non-login/non-interactive `sh`, so `/etc/profile` and `~/.bashrc` are skipped.
+-- Load login + interactive bash env early before plugins and LSP servers start.
 local function sync_remote_shell_env()
   if vim.env.NVIM_APPNAME ~= "nvim-remote" or vim.fn.executable("bash") ~= 1 then
     return
   end
-  local res = vim.system({ "bash", "-ic", 'printf "__ENV_START__"; env -0' }, { text = false }):wait(5000)
+  local res = vim.system({ "bash", "-lic", 'printf "__ENV_START__"; env -0' }, { text = false }):wait(5000)
   if res.code ~= 0 or not res.stdout then
     return
   end
