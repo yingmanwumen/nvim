@@ -1,5 +1,6 @@
 return {
   "cursortab/cursortab.nvim",
+  enabled = false,
   lazy = false, -- The server is already lazy loaded
   build = "cd server && go build",
   config = function()
@@ -83,7 +84,6 @@ return {
         --     repo_name = "<|repo_name|>",     -- optional; auto-detected for Qwen
         --     file_sep = "<|file_sep|>",       -- optional; auto-detected for Qwen
         --   },
-        privacy_mode = true, -- Don't send telemetry to provider
       },
 
       -- blink = {
